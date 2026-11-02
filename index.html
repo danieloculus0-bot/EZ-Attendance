@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <title>EZ Attendance</title>
 <style>
@@ -44,6 +44,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [dir=rtl] .brand{flex-direction:row-reverse;justify-content:flex-end}
 [dir=rtl] .choice{flex-direction:row-reverse;justify-content:flex-end}
 @media(max-width:570px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.langs button{flex:1 1 auto}}
+
+/* Black-first site theme: charcoal forms, gray transitions, lime interaction accents. */
+:root{color-scheme:dark;color:#edf2f3;background:#050607;--accent:#a6ed75;--surface:#111417;--raised:#1b1e21;--edge:#343a3d;--subtle:#b3bec2}
+html,body{background:#050607;color:#edf2f3}
+header{background:linear-gradient(125deg,#090b0d,#171a1d);color:#edf2f3;border-bottom:1px solid var(--edge)}
+header p{color:var(--subtle)}
+.langs button{border-color:#525a5e;color:#ecf1f2}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#111a0e}
+.panel{background:var(--surface);border:1px solid var(--edge);box-shadow:0 16px 40px #0007}
+h2,legend{color:#edf2f3}
+section+section{border-top-color:var(--edge)}
+input,select,textarea{color:#eff4f3;background:#0b0d0f;border-color:#505a5e}
+input[type=radio]{accent-color:var(--accent)}
+.choice{border-color:var(--edge);background:var(--surface)}
+.choice:has(input:checked){border-color:#75a95c;background:#1b211b}
+.letter{background:#25292c;color:#e7ecef}
+.follow,.connector{background:var(--raised);border:1px solid var(--edge)}
+.muted,.hint,.caption{color:var(--subtle)}
+.send{background:var(--accent);color:#111a0e}
+.send:not(:disabled):hover{background:#c4f5a1}
+.status{background:#20252a;color:#dce6e8;border:1px solid var(--edge)}
+.status.good{background:#1a2820;color:#b7efc1;border-color:#42784f}
+.status.bad{background:#301c1e;color:#ffb7b9;border-color:#784248}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--accent)}
 </style>
 <script src="config.js"></script>
 </head>
