@@ -25,8 +25,7 @@ An administrator sets this up **once**. Employees then open the site, fill in th
 
 **Quick setup:**
 
-1. In GitHub, go to **Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save**. After it deploys, the expected site URL is:
-   https://danieloculus0-bot.github.io/EZ-Attendance/
+1. Configure an authorized private deployment for the attendance portal.
 2. Create a **Cloudflare Worker** named ez-attendance-mail, using the code in [worker/index.js](worker/index.js). You can deploy with [Wrangler](https://developers.cloudflare.com/workers/wrangler/) from the worker folder using the command: npx wrangler deploy.
 3. Choose **one** outgoing email provider:
    - **Cloudflare Email Sending:** Uses Cloudflare's own service. Requires Workers Paid to send receipts to arbitrary employee addresses. Verify a sending domain, uncomment the send_email binding in worker/wrangler.toml, and deploy. You do not need Resend.
@@ -36,7 +35,7 @@ An administrator sets this up **once**. Employees then open the site, fill in th
    - FROM_EMAIL: a sender address from your verified sending domain (**secret**).
    - TURNSTILE_SECRET: Cloudflare Turnstile private secret (**secret**).
    - RESEND_API_KEY: only if using Resend (**secret**).
-5. In Cloudflare **Turnstile**, create a widget for hostname danieloculus0-bot.github.io; copy the **public site key**. The Turnstile *secret* belongs in the Worker only.
+5. In Cloudflare **Turnstile**, create a widget for your authorized deployment hostname; copy the **public site key**. The Turnstile *secret* belongs in the Worker only.
 6. In GitHub, edit config.js. Set apiUrl to https://YOUR-WORKER.workers.dev/notify and siteKey to the **public** Turnstile site key. These two values are allowed to be public.
 7. Test using a non-sensitive fake attendance notice and verify the HR email and employee receipt before telling employees to use it.
 
